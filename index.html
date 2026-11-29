@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dein übersichtliches Krypto-Dashboard für Bitcoin, Ethereum und Solana. Kurse, Charts und Währungsrechner an einem Ort.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>trading-webseite · Krypto im Blick</title>
+  <link rel="icon" href="bilder/bitcoin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <header class="header">
+    <a class="brand" href="./" aria-label="trading-webseite Startseite"><span class="brand-icon">↗</span>trading<span class="brand-light">-webseite</span></a>
+    <nav aria-label="Hauptnavigation"><a class="nav-link active" href="#inhalt">Marktübersicht</a><a class="nav-link" href="#maerkte">Kryptowährungen</a></nav>
+    <a class="github-link" href="https://github.com/CedrikBlochl/Trading_Website" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="inhalt" class="container">
+    <div class="page-heading">
+      <div><p class="eyebrow">DEIN KRYPTO-DASHBOARD</p><h1>Den Markt im Blick<span>.</span></h1><p class="subtitle">Drei Coins. Alle Entwicklungen. Dein Überblick.</p></div>
+      <div class="heading-actions"><label class="currency-control"><span class="sr-only">Anzeigewährung</span><select id="currency"><option value="eur">EUR €</option><option value="usd">USD $</option></select></label><button id="refresh" class="button button-primary"><span aria-hidden="true">↻</span> Kurse laden</button></div>
+    </div>
+
+    <div class="data-banner" role="status" aria-live="polite"><span id="status-dot" class="status-dot"></span><span id="data-status">Beispieldaten · keine aktuellen Kurse</span><span class="banner-note">Bitcoin, Ethereum & Solana</span></div>
+    <section id="coin-cards" class="coin-grid" aria-label="Kryptowährung auswählen"></section>
+
+    <div class="dashboard-grid">
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="panel-top"><span class="section-label">KURSENTWICKLUNG</span><span id="chart-source" class="badge">Beispielchart</span></div>
+        <div class="chart-heading"><div class="coin-identity"><img id="selected-logo" src="bilder/bitcoin.svg" width="42" height="42" alt="Bitcoin-Logo"><div><h2 id="chart-title">Bitcoin <span>BTC</span></h2><p id="coin-description">Die erste Kryptowährung</p></div></div><button id="favorite" class="favorite-button" aria-pressed="false" aria-label="Bitcoin zur Merkliste hinzufügen">☆</button></div>
+        <div class="price-line"><strong id="selected-price">65.000,00 €</strong><span id="selected-change" class="change positive">+2,34 %</span><span class="period-caption">24 Std.</span></div>
+        <div class="chart-toolbar"><span class="chart-caption">Preis in <b id="chart-currency">EUR</b></span><div id="periods" class="segmented" role="group" aria-label="Chart-Zeitraum"><button data-days="1" aria-pressed="true" class="selected">24 Std.</button><button data-days="7" aria-pressed="false">7 Tage</button><button data-days="30" aria-pressed="false">30 Tage</button></div></div>
+        <div id="chart" class="chart-container"></div>
+        <p id="chart-note" class="chart-note">Illustrativer Verlauf mit Beispieldaten.</p>
+        <div class="chart-stats"><div><span>24-Std.-Tief</span><strong id="stat-low">—</strong></div><div><span>24-Std.-Hoch</span><strong id="stat-high">—</strong></div><div><span>Handelsvolumen (24 Std.)</span><strong id="stat-volume">—</strong></div></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel overview-panel"><div class="panel-top"><h2>Auf einen Blick</h2><span aria-hidden="true">◉</span></div><p class="small-muted">Deine Auswahl im Überblick</p><dl class="overview-list"><div><dt>Marktkapitalisierung</dt><dd id="stat-cap">—</dd></div><div><dt>Umlaufende Coins</dt><dd id="stat-supply">—</dd></div><div><dt>Kürzel</dt><dd id="stat-symbol">BTC</dd></div><div><dt>Netzwerk</dt><dd id="stat-network">Bitcoin</dd></div></dl><a id="coin-link" class="text-link" href="https://bitcoin.org" target="_blank" rel="noopener noreferrer">Offizielle Website <span aria-hidden="true">↗</span></a></section>
+        <section class="panel converter-panel"><div class="panel-top"><h2>Krypto-Rechner</h2><span aria-hidden="true">⇄</span></div><p class="small-muted">Was ist dein Coin wert?</p><label for="amount" class="input-label">Betrag</label><div class="amount-field"><input id="amount" type="number" min="0" step="any" value="1" inputmode="decimal"><span id="converter-symbol">BTC</span></div><div class="conversion-arrow" aria-hidden="true">↓</div><output id="converted" for="amount currency">65.000,00 €</output><p id="converter-note" class="small-muted">Berechnet mit dem Beispielkurs</p></section>
+      </aside>
+    </div>
+
+    <section id="maerkte" class="panel markets-panel" aria-labelledby="markets-title"><div class="markets-heading"><div><p class="eyebrow">ENTDECKEN & VERGLEICHEN</p><h2 id="markets-title">Kryptowährungen</h2></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Coin suchen …" aria-label="Kryptowährungen durchsuchen"></label></div><div class="market-controls"><div class="market-tabs" role="group" aria-label="Marktfilter"><button id="all-coins" class="selected" aria-pressed="true">Alle Coins <span>3</span></button><button id="saved-coins" aria-pressed="false">☆ Merkliste</button></div><label class="sort-label">Sortierung <select id="sort"><option value="default">Standard</option><option value="price">Preis ↓</option><option value="change">24 Std. ↓</option></select></label></div><div class="table-scroll"><table><thead><tr><th scope="col"><span class="sr-only">Merken</span></th><th scope="col">Name</th><th scope="col" class="number">Preis</th><th scope="col" class="number">24 Std.</th><th scope="col" class="number">Marktkapitalisierung</th><th scope="col" class="number">7 Tage</th><th scope="col"><span class="sr-only">Chart öffnen</span></th></tr></thead><tbody id="market-rows"></tbody></table><p id="empty-state" hidden>Keine Coins gefunden. Passe deine Suche oder Merkliste an.</p></div></section>
+    <div class="bottom-note"><span class="info-icon" aria-hidden="true">i</span><p>Beispieldaten dienen zur Vorschau. Über „Kurse laden“ kannst du Marktdaten von <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> abrufen. Die Verfügbarkeit hängt vom Datenanbieter ab.</p></div>
+  </main>
+  <footer class="footer"><span class="footer-brand">↗ trading-webseite</span><span>Dein Markt. Dein Überblick.</span><span>Nur zur Information · keine Anlageberatung</span></footer>
+  <noscript><p class="noscript">Bitte aktiviere JavaScript, um Charts und Krypto-Rechner zu verwenden.</p></noscript>
+</body>
+</html>
