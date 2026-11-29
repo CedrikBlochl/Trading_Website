@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>trading-webseite | Impressum</title>
+    <!-- Bootstrap lokal laden, danach unser eigenes Design. -->
+    <link rel="stylesheet" href="vendor/bootstrap.min.css"/>
+    <link rel="stylesheet" href="style.css?v=responsive3"/>
+    <link rel="stylesheet" href="animation.css?v=glow2"/>
+    <link rel="stylesheet" href="responsive.css"/>
+    <script defer src="animation.js?v=glow2"></script>
+  </head>
+  <body class="info-mode">
+    <header class="topbar">
+      <div class="nav">
+        <a class="brand" href="index.html"><span class="logo"><img alt="" src="bilder/marke.svg"/></span> trading-webseite<span class="red-dot">.</span></a>
+        <nav class="main-nav d-flex flex-wrap" aria-label="Hauptnavigation">
+          <a class="nav-link" href="index.html">Startseite</a>
+          <a class="nav-link" href="kontakt.html">Kontakt</a>
+          <a class="nav-link active" href="impressum.html" aria-current="page">Impressum</a>
+          <a class="nav-link" href="datenschutz.html">Datenschutz</a>
+        </nav>
+      </div>
+    </header>
+    <!-- Gemeinsames responsives Layout aller Informationsseiten. -->
+    <main class="info-shell container-fluid">
+      <section class="panel info-panel">
+        <p class="eyebrow">LEGAL / 05</p>
+        <h1>Impressum<span class="red-dot">.</span></h1>
+        <!-- Betreiberangaben vor Veröffentlichung ergänzen. -->
+        <div class="info-sections">
+          <section><h2>Betreiber</h2><p>Bitte hier deinen vollständigen Namen eintragen.</p></section>
+          <section><h2>Adresse</h2><p>Bitte hier Straße, Hausnummer, Postleitzahl, Ort und Land ergänzen.</p></section>
+          <section><h2>Kontakt</h2><p>Bitte hier deine E-Mail-Adresse und gegebenenfalls Telefonnummer ergänzen.</p></section>
+          <section><h2>Hinweis</h2><p>Diese Webseite ist als Schul- und Demo-Projekt gedacht. Die Marktdaten stammen aus einer öffentlichen API. Es findet kein echter Handel statt.</p></section>
+        </div>
+        <div class="info-actions"><a class="cta" href="index.html">Zurück zur Startseite</a></div>
+      </section>
+    </main>
+    <!-- Footer: Bootstrap-Flexbox lässt Links auf kleinen Displays umbrechen. -->
+    <footer class="app-footer">
+      <div>
+        <strong>trading-webseite.</strong>
+        <p>Schulprojekt · Marktdaten: Binance · Demo-Trading</p>
+      </div>
+      <nav class="footer-links d-flex flex-wrap" aria-label="Weitere Seiten">
+        <a href="kontakt.html">Kontakt ↗</a>
+        <a href="impressum.html" aria-current="page">Impressum ↗</a>
+        <a href="datenschutz.html">Datenschutz ↗</a>
+      </nav>
+    </footer>
+  </body>
+</html>
